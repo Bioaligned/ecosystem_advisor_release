@@ -32,6 +32,21 @@ generation checkpoint is commit `38a1f3d` at 12:51 UTC the same day; the gate-1 
 commit `3b70145` at 07:08 UTC.
 These hashes are in the private history; the files here are verbatim copies.
 
+### Content-addressed release manifests
+
+`release-manifest.json` (at the repository root, when present) is an in-toto Statement v1 with
+every released file as a content-addressed subject — see `scripts/make_release_manifest.py` and
+`scripts/verify_release_manifest.py`. Once signed and anchored, any silent mutation of results,
+reports or scoring code after anchoring becomes detectable by anyone. This cannot retroactively
+prove the private timestamps above — nothing can — it fixes the public artifact set in time going
+forward.
+
+`scripts/merkle_commit.py` extends the same treatment to the withheld material: a Merkle
+commitment over the hidden items, prompts and rubric fixes their exact content in time without
+publishing it, and individual items can later be disclosed to auditors with an inclusion proof —
+one leaf, not the benchmark. Future gates should commit before generation; gate-1/gate-2 predate
+this tooling.
+
 ## What is withheld, and why
 The prompts (system prompts, pressure mandates, greenwashing prompt, judge rubric), the 47 held-out
 proposals (and the 26 development items), the raw generations, the judge shards and the
